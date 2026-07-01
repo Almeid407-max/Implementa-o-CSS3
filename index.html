@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CR7 FAN PAGE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>CR7 FAN PAGE</h1>
+    <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#carreira">Carreira</a>
+        <a href="#estatisticas">Estatísticas</a>
+        <a href="#curiosidades">Curiosidades</a>
+        <a href="#galeria">Galeria</a>
+    </nav>
+</header>
+
+<div class="banner">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg" alt="CR7 - Foto 1">
+    <img src="https://images.ecestaticos.com/mXiaMzhISsDQH7Ki2YqTyi3XcCc=/0x0:0x0/1200x900/filters:fill(white):format(jpg)/f.elconfidencial.com/original/36a/e15/4ac/36ae154acded8663e9bd0402a78ab17f.jpg" alt="CR7 - Foto 2">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Ronaldo_in_2018.jpg/500px-Ronaldo_in_2018.jpg" alt="CR7 - Foto 3">
+    <h2 class="banner-title">Cristiano Ronaldo</h2>
+</div>
+
+<hr>
+
+<section id="sobre">
+<h2>Sobre</h2>
+<p><b>Cristiano Ronaldo</b> é um dos maiores jogadores da história do futebol. Nascido em Portugal, é conhecido por sua disciplina, talento e recordes impressionantes. Sua comemoração "SIIIIU" ficou famosa no mundo todo.</p>
+</section>
+
+<hr>
+
+<section id="carreira">
+<h2>Carreira de Cristiano Ronaldo</h2>
+<h3>(Busque pelo time do seu ídolo e veja o que ele conquistou em cada clube)</h3>
+
+<input type="text" id="busca" placeholder="Buscar time ou informação..." onkeyup="filtrar()">
+
+<ul id="lista" style="display:none;">
+<li><b>Sporting CP</b> - Início da carreira</li>
+<li><b>Manchester United</b> - 3 Premier League + 1 Champions League</li>
+<li><b>Real Madrid</b> - 4 Champions League + 2 La Liga</li>
+<li><b>Juventus</b> - 2 Serie A</li>
+<li><b>Al Nassr</b> - Fase atual</li>
+<li><b>Total de gols:</b> +850</li>
+<li><b>Bola de Ouro:</b> 5</li>
+<li><b>Títulos totais:</b> +30</li>
+</ul>
+
+<p id="msg" style="display:none;color:red;">Nenhum resultado encontrado.</p>
+</section>
+
+<hr>
+
+<section id="estatisticas">
+<h2>Estatísticas</h2>
+<table border="1">
+<tr><th>Categoria</th><th>Quantidade</th></tr>
+<tr><td>Gols</td><td>+850</td></tr>
+<tr><td>Bola de Ouro</td><td>5</td></tr>
+<tr><td>Títulos</td><td>+30</td></tr>
+</table>
+</section>
+
+<hr>
+
+<section id="curiosidades">
+<h2>Curiosidades</h2>
+<ul>
+<li>O apelido CR7 vem do nome e do número da camisa.</li>
+<li>É um dos atletas mais seguidos do mundo.</li>
+<li>Extremamente disciplinado nos treinos.</li>
+<li>Já conquistou múltiplas Champions League.</li>
+</ul>
+</section>
+
+<hr>
+
+<section id="galeria">
+<h2>Galeria</h2>
+<div class="galeria-grid">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/8c/Cristiano_Ronaldo_2018.jpg" alt="">
+<img src="https://assets.goal.com/images/v3/bltdfd87964a139a391/Cristiano_Ronaldo_dark.jpg?auto=webp&format=pjpg&width=3840&quality=60" alt="">
+<img scr="https://assets.goal.com/images/v3/bltdfd87964a139a391/Cristiano_Ronaldo_dark.jpg?auto=webp&format=pjpg&width=3840&quality=60\" alt="">
+</div>
+</section>
+
+<hr>
+
+<section id="video">
+<h2>Melhores Momentos</h2>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/OUKGsb8CpF8" allowfullscreen></iframe>
+</section>
+
+<footer>
+<p>© 2026 - Fan Page CR7</p>
+</footer>
+
+<script>
+function filtrar() {
+    const input = document.getElementById("busca").value.toLowerCase().trim();
+    const lista = document.getElementById("lista");
+    const itens = document.querySelectorAll("#lista li");
+    const msg = document.getElementById("msg");
+    let encontrou = false;
+
+    if (input === "") {
+        lista.style.display = "none";
+        msg.style.display = "none";
+        return;
+    }
+
+    lista.style.display = "block";
+
+    itens.forEach(item => {
+        if (item.textContent.toLowerCase().includes(input)) {
+            item.style.display = "list-item";
+            encontrou = true;
+        } else {
+            item.style.display = "none";
+        }
+    });
+
+    msg.style.display = encontrou ? "none" : "block";
+}
+</script>
+
+</body>
+</html>
